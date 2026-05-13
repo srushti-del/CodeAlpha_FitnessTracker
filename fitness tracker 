@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fitness Tracker</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+background:#1a1a2e;
+font-family:Arial;
+padding:20px;
+color:white;
+}
+h1{
+color:#e94560;
+text-align:center;
+margin-bottom:20px;
+}
+.stats{
+display:flex;
+justify-content:space-around;
+margin-bottom:20px;
+flex-wrap:wrap;
+gap:10px;
+}
+.stat-box{
+background:#16213e;
+padding:20px;
+border-radius:15px;
+text-align:center;
+width:45%;
+}
+.stat-number{
+color:#4ecca3;
+font-size:30px;
+font-weight:bold;
+}
+.stat-label{
+color:#aaa;
+font-size:14px;
+}
+.add-section{
+background:#16213e;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+}
+.add-section h2{
+color:#e94560;
+margin-bottom:15px;
+}
+input,select{
+width:100%;
+padding:10px;
+margin:8px 0;
+border-radius:8px;
+border:none;
+background:#0f3460;
+color:white;
+font-size:16px;
+}
+.add-btn{
+width:100%;
+padding:15px;
+background:#e94560;
+color:white;
+border:none;
+border-radius:10px;
+font-size:18px;
+margin-top:10px;
+}
+.history{
+background:#16213e;
+padding:20px;
+border-radius:15px;
+}
+.history h2{
+color:#e94560;
+margin-bottom:15px;
+}
+.workout-item{
+background:#0f3460;
+padding:15px;
+border-radius:10px;
+margin-bottom:10px;
+}
+.workout-item p{
+color:#4ecca3;
+font-size:16px;
+}
+.workout-item span{
+color:#aaa;
+font-size:13px;
+}
+.progress-bar{
+background:#0f3460;
+border-radius:10px;
+height:15px;
+margin-top:5px;
+}
+.progress{
+background:#4ecca3;
+height:15px;
+border-radius:10px;
+transition:width 0.5s;
+}
+</style>
+</head>
+<body>
+<h1>💪 Fitness Tracker</h1>
+
+<div class="stats">
+<div class="stat-box">
+<div class="stat-number" id="total-calories">0</div>
+<div class="stat-label">Calories Burned</div>
+</div>
+<div class="stat-box">
+<div class="stat-number" id="total-workouts">0</div>
+<div class="stat-label">Total Workouts</div>
+</div>
+<div class="stat-box">
+<div class="stat-number" id="total-minutes">0</div>
+<div class="stat-label">Total Minutes</div>
+</div>
+<div class="stat-box">
+<div class="stat-number" id="total-steps">0</div>
+<div class="stat-label">Total Steps</div>
+</div>
+</div>
+
+<div class="add-section">
+<h2>Add Workout</h2>
+<select id="exercise">
+<option>Running</option>
+<option>Walking</option>
+<option>Cycling</option>
+<option>Swimming</option>
+<option>Gym</option>
+<option>Yoga</option>
+</select>
+<input type="number" id="minutes" 
+placeholder="Duration (minutes)"/>
+<input type="number" id="calories" 
+placeholder="Calories burned"/>
+<input type="number" id="steps" 
+placeholder="Steps (optional)"/>
+<button class="add-btn" 
+onclick="addWorkout()">
+Add Workout ➕
+</button>
+</div>
+
+<div class="history">
+<h2>Workout History</h2>
+<div id="workout-list">
+<p style="color:#aaa">
+No workouts yet. Add one above!
+</p>
+</div>
+</div>
+
+<script>
+var workouts=[];
+var totalCalories=0;
+var totalMinutes=0;
+var totalSteps=0;
+
+function addWorkout(){
+var exercise=document.getElementById("exercise").value;
+var minutes=document.getElementById("minutes").value;
+var calories=document.getElementById("calories").value;
+var steps=document.getElementById("steps").value||0;
+
+if(!minutes||!calories){
+alert("Please enter minutes and calories!");
+return;
+}
+
+workouts.push({
+exercise:exercise,
+minutes:parseInt(minutes),
+calories:parseInt(calories),
+steps:parseInt(steps)
+});
+
+totalCalories+=parseInt(calories);
+totalMinutes+=parseInt(minutes);
+totalSteps+=parseInt(steps);
+
+document.getElementById("total-calories").innerHTML=totalCalories;
+document.getElementById("total-workouts").innerHTML=workouts.length;
+document.getElementById("total-minutes").innerHTML=totalMinutes;
+document.getElementById("total-steps").innerHTML=totalSteps;
+
+document.getElementById("minutes").value="";
+document.getElementById("calories").value="";
+document.getElementById("steps").value="";
+
+updateList();
+}
+
+function updateList(){
+var list=document.getElementById("workout-list");
+list.innerHTML="";
+for(var i=workouts.length-1;i>=0;i--){
+var w=workouts[i];
+list.innerHTML+=
+'<div class="workout-item">'+
+'<p>'+w.exercise+'</p>'+
+'<span>'+w.minutes+' mins | '+
+w.calories+' cal | '+
+w.steps+' steps</span>'+
+'</div>';
+}
+}
+</script>
+</body>
+</html>
